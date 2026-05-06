@@ -1,0 +1,92 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<div class="container mt-5 pt-5">
+
+    <!-- Page Title -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Find Laboratories</h2>
+        <p class="text-muted">Search labs by district and place</p>
+    </div>
+
+    <!-- Search Card -->
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <form action="" method="post">
+                {% csrf_token %}
+
+                <div class="row g-4 align-items-end">
+
+                    <!-- District Dropdown -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Select District</label>
+                        <select name="sel_district" id="sel_district" class="form-select">
+                            <option value="">-- Select District --</option>
+                            {% for i in district %}
+                            <option value="{{i.id}}">{{i.district_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Place Dropdown -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Select Place</label>
+                        <select name="sel_place" id="sel_place" class="form-select">
+                            <option value="">-- Select Place --</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Result Section -->
+    <div class="mt-5">
+        <div id="result"></div>
+    </div>
+
+</div>
+
+<!-- jQuery & AJAX -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_district").change(function () {
+        var disid = $(this).val();
+        var ur = "{% url 'Guest:Ajaxplace' %}";
+        $.ajax({
+            url: ur,
+            data: { disid: disid },
+            success: function (data) {
+                $("#sel_place").html(data);
+            },
+        });
+    });
+
+    $("#sel_place").change(function () {
+        var disid = $(this).val();
+        var ur = "{% url 'User:AjaxLab' %}";
+        $.ajax({
+            url: ur,
+            data: { disid: disid },
+            success: function (data) {
+                $("#result").html(data);
+            },
+        });
+    });
+</script>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'User:ViewLabs' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

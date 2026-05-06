@@ -1,0 +1,188 @@
+{% extends 'Guest/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+
+<style>
+    body {
+        background: linear-gradient(to right, #e3f2fd, #ffffff);
+    }
+
+    .register-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 0;
+    }
+
+    .register-card {
+        width: 800px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .register-header {
+        background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+        color: white;
+        padding: 18px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .register-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 14px;
+        color: #0d6efd;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.25);
+    }
+
+    .btn-register {
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 8px;
+        padding: 8px;
+        font-weight: 500;
+    }
+
+    .btn-register:hover {
+        background-color: #0b5ed7;
+    }
+</style>
+
+<div class="register-wrapper">
+
+    <div class="register-card">
+
+        <div class="register-header">
+            User Registration
+        </div>
+
+        <div class="register-body">
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="txt_name" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="txt_email" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Contact</label>
+                        <input type="text" name="txt_contact" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" name="date_dob" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Address</label>
+                        <input type="text" name="txt_address" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Gender</label><br>
+                        <input type="radio" name="rd_gender" value="Male" required> Male
+                        &nbsp;&nbsp;
+                        <input type="radio" name="rd_gender" value="Female"> Female
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Photo</label>
+                        <input type="file" name="file_photo" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">District</label>
+                        <select name="sel_district" id="sel_district" class="form-select" required>
+                            <option value="">-- Select District --</option>
+                            {% for i in district %}
+                            <option value="{{i.id}}">{{i.district_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Place</label>
+                        <select name="sel_place" id="sel_place" class="form-select" required>
+                            <option value="">-- Select Place --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="psd_password" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" name="psd_repassword" class="form-control" required>
+                    </div>
+
+                </div>
+
+                <div class="d-grid mt-3">
+                    <button type="submit" class="btn btn-register">
+                        Create Account
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- jQuery & AJAX -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_district").change(function () {
+        var disid = $(this).val();
+        var ur = "{% url 'Guest:Ajaxplace' %}";
+        $.ajax({
+            url: ur,
+            data: { disid: disid },
+            success: function (data) {
+                $("#sel_place").html(data);
+            },
+        });
+    });
+</script>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Guest:UserRegistration' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,217 @@
+{% extends 'LabTechnician/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<style>
+    .blue-theme {
+        max-width: 95%;
+        margin: auto;
+    }
+
+    .card-custom {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e3f2fd;
+    }
+
+    .card-header-blue {
+        background: #0d6efd;
+        color: white;
+        border-radius: 12px 12px 0 0;
+        padding: 12px;
+        font-weight: 500;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .table th {
+        background: #0d6efd;
+        color: white;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .table td {
+        font-size: 13px;
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    /* ✅ Smaller Rectangular Badges */
+    .badge-status {
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 10px;
+        color: white;
+        display: inline-block;
+    }
+
+    .pending { background: #6c757d; }
+    .assigned { background: #0dcaf0; }
+    .collected { background: #ffc107; color: black; }
+    .completed { background: #198754; }
+
+    /* ✅ Smaller Rectangular Buttons */
+    .btn-blue {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 3px;
+    }
+
+    .btn-blue:hover {
+        background-color: #0b5ed7;
+    }
+</style>
+
+<div class="blue-theme mt-4">
+
+    <div class="card card-custom shadow-sm">
+        <div class="card-header-blue">
+            View Bookings
+        </div>
+
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Patient</th>
+                            <th>Type</th>
+                            <th>Test</th>
+                            <th>Sub Test</th>
+                            <th>Price</th>
+                            <th>Collection</th>
+                            <th>Date</th>
+                            <th>Payment Method</th>
+                            <th>Status / Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for i in bookingdata %}
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                {% if i.booking_tests.first.testbookingbody_family_member %}
+                                    {{ i.booking_tests.first.testbookingbody_family_member.member_name }}
+                                {% else %}
+                                    {{ i.testbooking_user.user_name }}
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if i.booking_tests.first.testbookingbody_family_member %}
+                                    Family
+                                {% else %}
+                                    Self
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% for js in i.tests %}
+                                    {{ js.test_name }}<br>
+                                {% endfor %}
+                            </td>
+
+                            <td>
+                                {% for js in i.booking_tests.all %}
+                                {% for sub in js.tbl_subtestboooking_set.all %}
+                                    {{ sub.subtestboooking_labsubtests.subtest_name }}<br>
+                                {% endfor %}
+                                {% endfor %}
+                            </td>
+
+                            <td>₹ {{ i.testbooking_amount }}</td>
+
+                            <td>{{ i.testbooking_type }}</td>
+
+                            <td>{{ i.testbooking_date }}</td>
+
+                            <td>
+                                {{ i.payment_method }}
+
+                                {% if i.payment_status == 0 %}
+                                    <br>
+                                    <span class="badge bg-danger">Not Paid</span>
+
+                                    {% if i.payment_method == "Cash" %}
+                                    <br><br>
+                                    <a href="{% url 'LabTechnician:MarkPaid' i.id %}" class="btn btn-blue">
+                                        Mark as Paid
+                                    </a>
+                                    {% endif %}
+
+                                {% elif i.payment_status == 1 %}
+                                    <br>
+                                    <span class="badge-status completed">Paid</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if i.testbooking_status == 0 %}
+                                    <span class="badge-status pending">Pending</span>
+
+                                {% elif i.testbooking_status == 1 %}
+                                    <span class="badge-status assigned">Assigned</span>
+                                    <br><br>
+                                    <a href="{% url 'LabTechnician:SampleCollected' i.id %}" class="btn btn-blue">
+                                        Sample Collected
+                                    </a>
+
+                                {% elif i.testbooking_status == 2 %}
+                                    <span class="badge-status collected">Collected</span>
+                                    <br><br>
+                                    <a href="{% url 'LabTechnician:Complete' i.id %}" class="btn btn-blue">
+                                        Complete
+                                    </a>
+
+                                {% elif i.testbooking_status == 3 %}
+                                    <span class="badge-status completed">Completed</span>
+                                    <br><br>
+                                    <a href="{% url 'LabTechnician:AddReport' i.id %}" class="btn btn-blue">
+                                        Add Report
+                                    </a>
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="10">No bookings found.</td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+    window.location = "{% url 'LabTechnician:ViewBooking' %}";
+</script>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,413 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Lab Book</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'Main/assets/vendor/bootstrap/css/bootstrap.min.css'%}" rel="stylesheet">
+  <link href="{% static 'Main/assets/vendor/bootstrap-icons/bootstrap-icons.css'%}" rel="stylesheet">
+  <link href="{% static 'Main/assets/vendor/aos/aos.css'%}" rel="stylesheet">
+  <link href="{% static 'Main/assets/vendor/glightbox/css/glightbox.min.css'%}" rel="stylesheet">
+  <link href="{% static 'Main/assets/vendor/fontawesome-free/css/all.min.css'%}" rel="stylesheet">
+  <link href="{% static 'Main/assets/vendor/swiper/swiper-bundle.min.css'%}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'Main/assets/css/main.css'%}" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Clinic
+  * Template URL: https://bootstrapmade.com/clinic-bootstrap-template/
+  * Updated: Jul 23 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-envelope d-flex align-items-center"><a
+              href="mailto:contact@example.com">labbook123@gmail.com</a></i>
+          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+91 9861531203</span></i>
+        </div>
+        <div class="social-links d-none d-md-flex align-items-center">
+          <a href="#!" class="twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#!" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#!" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#!" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div><!-- End Top Bar -->
+
+    <div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <!-- Uncomment the line below if you also wish to use an image logo -->
+          <!-- <img src="assets/img/logo.webp" alt=""> -->
+          <h1 class="sitename">Lab Book</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'Guest:Index' %}" class="active">Home</a></li>
+            <li><a href="{% url 'Guest:Login' %}" class="active">Login</a></li>
+            <li><a href="{% url 'Guest:UserRegistration' %}" class="active">UserRegistration</a></li>
+            <li><a href="{% url 'Guest:LabRegistration' %}" class="active">LabRegistration</a></li>
+            <li><a href="">About</a></li>
+            <!-- <li><a href="departments.html">Departments</a></li> -->
+            <li><a href="">Services</a></li>
+            <!-- <li><a href="doctors.html">Doctors</a></li> -->
+            <!-- <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="department-details.html">Department Details</a></li>
+              <li><a href="service-details.html">Service Details</a></li>
+              <li><a href="appointment.html">Appointment</a></li>
+              <li><a href="testimonials.html">Testimonials</a></li>
+              <li><a href="faq.html">Frequently Asked Questions</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="terms.html">Terms</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="404.html">404</a></li>
+            </ul>
+            </li> -->
+            <!-- <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="#">Dropdown 1</a></li>
+                <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Deep Dropdown 1</a></li>
+                    <li><a href="#">Deep Dropdown 2</a></li>
+                    <li><a href="#">Deep Dropdown 3</a></li>
+                    <li><a href="#">Deep Dropdown 4</a></li>
+                    <li><a href="#">Deep Dropdown 5</a></li>
+                  </ul>
+                </li>
+                <li><a href="#">Dropdown 2</a></li>
+                <li><a href="#">Dropdown 3</a></li>
+                <li><a href="#">Dropdown 4</a></li>
+              </ul>
+            </li> -->
+            <li><a href="">Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="hero-content">
+              <br>
+              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+                <div class="badge-item">
+                  <i class="bi bi-shield-check"></i>
+                  <span>Accredited</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-clock"></i>
+                  <span>24/7 Emergency</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-star-fill"></i>
+                  <span>4.9/5 Rating</span>
+                </div>
+              </div>
+
+              <h1 data-aos="fade-right" data-aos-delay="300">
+                Excellence in <span class="highlight">Diagnostic</span> With Compassionate Care
+              </h1>
+
+              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+                "Welcome to Labook, your trusted platform for hassle-free laboratory test bookings. Discover top-rated diagnostic centers near you, schedule convenient home sample collections, and manage healthcare for your entire family with ease."
+              </p>
+
+              <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
+                <div class="stat-item">
+                  <h3><span data-purecounter-start="0" data-purecounter-end="2" data-purecounter-duration="2"
+                      class="purecounter"></span>+</h3>
+                  <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                  <h3><span data-purecounter-start="0" data-purecounter-end="1500" data-purecounter-duration="2"
+                      class="purecounter"></span>+</h3>
+                  <p>User</p>
+                </div>
+                <div class="stat-item">
+                  <h3><span data-purecounter-start="0" data-purecounter-end="150" data-purecounter-duration="2"
+                      class="purecounter"></span>+</h3>
+                  <p>Labs</p>
+                </div>
+              </div>
+              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+                <a href="{% url 'Guest:UserRegistration' %}" class="btn btn-primary">Join as a User</a>
+                <a href="" class="btn btn-outline glightbox">Join as a Lab Center</a>
+              </div>
+
+              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+                <div class="emergency-icon">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div class="emergency-info">
+                  <small>Emergency Hotline</small>
+                  <strong>+91 9861531202</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+              <div class="main-image">
+                <img src="{% static 'Main/assets/img/health/staff-10.webp'%}" alt="Modern Healthcare Facility" class="img-fluid">
+                <!-- <div class="floating-card appointment-card">
+                  <div class="card-icon">
+                    <i class="bi bi-calendar-check"></i>
+                  </div>
+                  <div class="card-content">
+                    <h6>Next Available</h6>
+                    <p>Today 2:30 PM</p>
+                    <small>Dr. Sarah Johnson</small>
+                  </div> 
+                </div> -->
+                <div class="floating-card rating-card">
+                  <div class="card-content">
+                    <div class="rating-stars">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <h6>4.9/5</h6>
+                    <small>1,234 Reviews</small>
+                  </div>
+                </div>
+              </div>
+              <div class="background-elements">
+                <div class="element element-1"></div>
+                <div class="element element-2"></div>
+                <div class="element element-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- Home About Section -->
+    <section id="home-about" class="home-about section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+            <div class="about-content">
+              <h2 class="section-heading">Compassionate Care, Advanced Diagnostics</h2>
+              <p class="lead-text">For over two decades, we've been dedicated to providing exceptional diagnostic support that
+                combines cutting-edge medical technology with the personal touch our patients deserve.</p>
+
+              <p>Our multidisciplinary team of specialists works collaboratively to ensure every patient receives
+                comprehensive care tailored to their unique needs. From preventive services to complex procedures, we
+                maintain the highest standards of diagnostic excellence while fostering an environment of trust and
+                results.</p>
+
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="1500"
+                    data-purecounter-duration="1"></div>
+                  <div class="stat-label">Patients Served</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="2"
+                    data-purecounter-duration="1"></div>
+                  <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="150"
+                    data-purecounter-duration="1"></div>
+                  <div class="stat-label">Diagnostic Specialists</div>
+                </div>
+              </div>
+
+              
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="about-visual">
+              <div class="main-image">
+                <img src="{% static 'Main/assets/img/health/facilities-9.webp'%}" alt="Modern medical facility" class="img-fluid">
+              </div>
+              <div class="floating-card">
+                <div class="card-content">
+                  <div class="icon">
+                    <i class="bi bi-heart-pulse"></i>
+                  </div>
+                  <div class="card-text">
+                    <h4>24/7 Emergency Care</h4>
+                    <p>Always here when you need us most</p>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-badge">
+                <div class="badge-content">
+                  <span class="years">2+</span>
+                  <span class="text">Years of Trusted Care</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Home About Section -->
+
+    
+
+   
+
+    
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section light-background">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="hero-content">
+          <div class="row align-items-center">
+
+            <div class="col-lg-6">
+              <div class="content-wrapper" data-aos="fade-up" data-aos-delay="200">
+                <h1>Excellence in Diagnostic Testing, Every Day</h1>
+                <p>"Experience precision you can trust with Labook. We bridge the gap between patient and laboratory, providing seamless access to certified diagnostic centers. Whether it's a routine check-up or a specialized screening, our platform ensures your health is managed with accuracy and care, every single day."</p>
+
+                <div class="cta-wrapper">
+                  <a href="" class="primary-cta">
+                    <span>Schedule Appointment</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                  <a href="" class="secondary-cta">
+                    <span>Explore Services</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="image-container" data-aos="fade-left" data-aos-delay="300">
+                <img src="{% static 'Main/assets/img/health/facilities-9.webp'%}" alt="Medical Excellence" class="img-fluid">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="features-section">
+
+          <div class="row g-0">
+
+            <div class="col-lg-4">
+              <div class="feature-block" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <h3>Advanced Technology</h3>
+                <p>We have advanced technology to give accurate test results.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="feature-block" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon">
+                  <i class="bi bi-clock"></i>
+                </div>
+                <h3>24/7 Availability</h3>
+                <p>We are available to you 24/7, we serve you with compassionate care.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="feature-block" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-icon">
+                  <i class="bi bi-people"></i>
+                </div>
+                <h3>Expert Team</h3>
+                <p>We have an expert team for your support.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </section><!-- /Call To Action Section -->
+
+  </main>
+
+  <footer id="footer" class="footer-16 footer position-relative">
+
+    
+
+    
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'Main/assets/vendor/bootstrap/js/bootstrap.bundle.min.js'%}"></script>
+  <script src="{% static 'Main/assets/vendor/php-email-form/validate.js'%}"></script>
+  <script src="{% static 'Main/assets/vendor/aos/aos.js'%}"></script>
+  <script src="{% static 'Main/assets/vendor/glightbox/js/glightbox.min.js'%}"></script>
+  <script src="{% static 'Main/assets/vendor/purecounter/purecounter_vanilla.js'%}"></script>
+  <script src="{% static 'Main/assets/vendor/swiper/swiper-bundle.min.js'%}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'Main/assets/js/main.js'%}"></script>
+
+</body>
+
+</html>

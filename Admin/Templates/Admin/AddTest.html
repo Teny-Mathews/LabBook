@@ -1,0 +1,332 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h1 align=center>Add Test</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="1" align="center">
+             <tr>
+                <td>Name</td>
+                <td><input required type="text" name="txt_name" title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$"/></td>
+            </tr>
+             <tr>
+                <td>Details</td>
+                <td><input required type="text" name="txt_details" id="txt_details"></td>
+            </tr>
+          <tr>
+                <td>Test Category</td>
+                <td><select required name="sel_testcategory" id="sel_testcategory">
+                        <option value="">--select--</option>
+                        {% for i in testcategory %}
+                        <option value="{{i.id}}">{{i.category_name}}</option>
+                        {% endfor %}
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Test Subcategory</td>
+                <td><select required name="sel_testsubcategory" id="sel_testsubcategory">
+                    <option value="">--select--</option>
+                   
+                </select></td>
+            </tr>
+            <tr>
+                <td>Duration</td>
+                <td><input required type="text" name="txt_duration" id="txt_duration"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+                
+            </tr>     
+        </table>
+        <br>
+        <br>
+        <br>
+         <table border="1" align="center">
+            <tr>
+                <td>Sl no</td>
+                <td>Name</td>
+                <td>Details</td>
+                <td>Test Category</td>
+                <td>Test Subcategory</td>
+                <td>Duration</td>
+                <td>Action</td>
+            </tr>
+            {% for i in testdata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.test_name}}</td>
+                <td>{{i.test_details}}</td>
+                <td>{{i.test_subcategory.category.category_name}}</td>
+                <td>{{i.test_subcategory.subcategory_name}}</td>
+                <td>{{i.test_duration}}</td>
+                <td><a href="{% url 'Admin:deleteAddTest' i.id %}">Delete</a></td>
+                
+                
+            </tr>
+        {% endfor %}
+        </table>
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Admin:AddTest' %}"
+</script>
+{% endif %}
+ <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script>
+    $("#sel_testcategory").change(function () {
+      var categoryId = $(this).val();
+      var ur = "{% url 'Admin:ajaxsubcategory' %}";
+      $.ajax({
+        url: ur,
+        data: { categoryId: categoryId },
+        success: function (data) {
+          $("#sel_testsubcategory").html(data);
+        },
+      });
+    });
+  </script>  -->
+
+  
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(to right, #e6f0ff, #f4f8ff);
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #0b5ed7;
+        font-size: 22px;
+        letter-spacing: 0.5px;
+    }
+
+    .card-custom {
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(13,110,253,0.15);
+        border: none;
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    /* Strong blue header strip */
+    .card-header-blue {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 8px 15px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #084298;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 6px;
+        border: 1px solid #b6d4fe;
+        font-size: 13px;
+        padding: 5px 8px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.25);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        border: none;
+        border-radius: 6px;
+        font-size: 13px;
+        padding: 5px 20px;
+        font-weight: 600;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #0b5ed7, #06357a);
+    }
+
+    .table thead {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        color: white;
+        font-size: 13px;
+    }
+
+    .table td {
+        font-size: 13px;
+        padding: 6px;
+    }
+
+    .table tbody tr:hover {
+        background-color: #e7f1ff;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+        padding: 4px 8px;
+        font-size: 12px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .btn-delete:hover {
+        background-color: #bb2d3b;
+        color: white;
+    }
+</style>
+
+<div class="container mt-3" style="max-width: 750px;">
+
+    <h4 class="text-center page-title mb-3">Add Test</h4>
+
+    <!-- Add Test Form -->
+    <div class="card card-custom mb-4">
+        <div class="card-header-blue">
+            Test Information
+        </div>
+        <div class="card-body p-3">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-2">
+                    <label class="form-label">Name</label>
+                    <input required type="text" name="txt_name"
+                           class="form-control"
+                           pattern="^[A-Z]+[a-zA-Z ]*$"
+                           title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Details</label>
+                    <input required type="text" name="txt_details" class="form-control">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Test Category</label>
+                    <select required name="sel_testcategory" id="sel_testcategory" class="form-select">
+                        <option value="">-- Select --</option>
+                        {% for i in testcategory %}
+                            <option value="{{i.id}}">{{i.category_name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Test Subcategory</label>
+                    <select required name="sel_testsubcategory" id="sel_testsubcategory" class="form-select">
+                        <option value="">-- Select --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Duration</label>
+                    <input required type="text" name="txt_duration" class="form-control">
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Test List -->
+    <div class="card card-custom">
+        <div class="card-header-blue">
+            Test List
+        </div>
+        <div class="card-body p-2">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Name</th>
+                            <th>Details</th>
+                            <th>Category</th>
+                            <th>Subcategory</th>
+                            <th>Duration</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in testdata %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.test_name}}</td>
+                            <td>{{i.test_details}}</td>
+                            <td>{{i.test_subcategory.category.category_name}}</td>
+                            <td>{{i.test_subcategory.subcategory_name}}</td>
+                            <td>{{i.test_duration}}</td>
+                            <td>
+                                <a href="{% url 'Admin:deleteAddTest' i.id %}" 
+                                   class="btn-delete"
+                                   onclick="return confirm('Delete this test?')">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7">No Tests Added</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Admin:AddTest' %}"
+</script>
+{% endif %}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_testcategory").change(function () {
+        var categoryId = $(this).val();
+        var ur = "{% url 'Admin:ajaxsubcategory' %}";
+        $.ajax({
+            url: ur,
+            data: { categoryId: categoryId },
+            success: function (data) {
+                $("#sel_testsubcategory").html(data);
+            },
+        });
+    });
+</script>
+
+{% endblock content %}

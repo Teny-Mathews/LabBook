@@ -1,0 +1,130 @@
+{% extends 'LabTechnician/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<style>
+    .blue-theme {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .card-custom {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e3f2fd;
+    }
+
+    .card-header-blue {
+        background: #0d6efd;
+        color: white;
+        border-radius: 12px 12px 0 0;
+        padding: 12px;
+        font-weight: 500;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .profile-img {
+        width: 140px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 2px solid #0d6efd;
+    }
+
+    .table td {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .label-cell {
+        font-weight: 600;
+        color: #0d6efd;
+        width: 40%;
+    }
+
+    .btn-blue {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+    }
+
+    .btn-blue:hover {
+        background-color: #0b5ed7;
+    }
+</style>
+
+<div class="blue-theme mt-4">
+
+    <div class="card card-custom shadow-sm">
+
+        <div class="card-header-blue">
+            My Profile
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="text-center mb-4">
+                <img src="{{techidata.labtechnician_photo.url}}" 
+                     class="profile-img">
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-borderless">
+                    <tr>
+                        <td class="label-cell">Name</td>
+                        <td>{{techidata.labtechnician_name}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Email</td>
+                        <td>{{techidata.labtechnician_email}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Contact</td>
+                        <td>{{techidata.labtechnician_contact}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Address</td>
+                        <td>{{techidata.labtechnician_address}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">District</td>
+                        <td>{{techidata.place.district.district_name}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Place</td>
+                        <td>{{techidata.place.place_name}}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'LabTechnician:EditProfile' %}" 
+                   class="btn btn-blue btn-sm px-4 me-2">
+                    Edit Profile
+                </a>
+
+                <a href="{% url 'LabTechnician:ChangePassword' %}" 
+                   class="btn btn-outline-primary btn-sm px-4">
+                    Change Password
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'LabTechnician:MyProfile' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,5 @@
+{% for i in subtests %}
+<input type="checkbox" class="subtest-checkbox" data-amount="{{i.labtest.labtests_amount}}" name="subtest" value="{{ i.labtests_subtest.id }}">{{ i.labtests_subtest.subtest_name }} - Rs: {{i.labtest.labtests_amount}}<br>
+{% empty %}
+No SubTests Available
+{% endfor %}

@@ -1,0 +1,115 @@
+{% extends 'Lab/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<br>
+<style>
+    .blue-theme {
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .card-custom {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e3f2fd;
+    }
+
+    .card-header-blue {
+        background: #0d6efd;
+        color: white;
+        border-radius: 12px 12px 0 0;
+        padding: 12px;
+        font-weight: 500;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0d6efd;
+    }
+
+    .btn-blue {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+    }
+
+    .btn-blue:hover {
+        background-color: #0b5ed7;
+    }
+</style>
+
+<div class="blue-theme mt-4">
+
+    <div class="card card-custom shadow-sm">
+
+        <div class="card-header-blue">
+            Edit Profile
+        </div>
+
+        <div class="card-body p-4">
+
+            <form action="" method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="txt_name"
+                        value="{{editData.lab_name}}"
+                        class="form-control form-control-sm" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="txt_email"
+                        value="{{editData.lab_email}}"
+                        class="form-control form-control-sm" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Contact</label>
+                    <input type="text" name="txt_contact"
+                        value="{{editData.lab_contact}}"
+                        class="form-control form-control-sm" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="txt_address"
+                        value="{{editData.lab_address}}"
+                        class="form-control form-control-sm" required>
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit"
+                        class="btn btn-blue btn-sm px-4">
+                        Update Profile
+                    </button>
+
+                    <a href="{% url 'Lab:MyProfile' %}"
+                        class="btn btn-outline-primary btn-sm px-4 ms-2">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Lab:MyProfile' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

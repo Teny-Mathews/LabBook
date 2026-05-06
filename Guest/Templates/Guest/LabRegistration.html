@@ -1,0 +1,186 @@
+{% extends 'Guest/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<style>
+    body {
+        background: linear-gradient(135deg, #dbeafe, #ffffff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .register-container {
+        width: 520px;
+        margin: 60px auto;
+        background: #ffffff;
+        padding: 45px 40px;
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(13, 110, 253, 0.18);
+        border-top: 6px solid #0d6efd;
+    }
+
+    .register-container h2 {
+        text-align: center;
+        margin-bottom: 35px;
+        color: #0d6efd;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: 600;
+        color: #0b3d91;
+        font-size: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid #cfe2ff;
+        border-radius: 10px;
+        background-color: #f8fbff;
+        transition: 0.3s ease;
+        font-size: 14px;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        background-color: #ffffff;
+        box-shadow: 0 0 8px rgba(13, 110, 253, 0.25);
+        outline: none;
+    }
+
+    .btn-register {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        background: linear-gradient(90deg, #0d6efd, #1e90ff);
+        border: none;
+        border-radius: 10px;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-register:hover {
+        background: linear-gradient(90deg, #084298, #0d6efd);
+        box-shadow: 0 6px 18px rgba(13, 110, 253, 0.35);
+        transform: translateY(-2px);
+    }
+
+    select.form-control {
+        cursor: pointer;
+    }
+
+    input[type="file"] {
+        background-color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+        .register-container {
+            width: 92%;
+            padding: 30px;
+        }
+    }
+</style>
+
+<div class="register-container">
+    <h2>Lab Registration</h2>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="txt_name" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="txt_email" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Contact</label>
+            <input type="text" name="txt_contact" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <input type="text" name="txt_address" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Photo</label>
+            <input type="file" name="file_photo" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Proof Document</label>
+            <input type="file" name="file_proof" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>District</label>
+            <select name="sel_district" id="sel_district" class="form-control" required>
+                <option value="">-- Select District --</option>
+                {% for i in district %}
+                <option value="{{i.id}}">{{i.district_name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Place</label>
+            <select name="sel_place" id="sel_place" class="form-control" required>
+                <option value="">-- Select Place --</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="psd_password" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" name="psd_repassword" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn-register">Register Lab</button>
+    </form>
+</div>
+
+<!-- jQuery & AJAX -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_district").change(function () {
+        var disid = $(this).val();
+        var ur = "{% url 'Guest:Ajaxplace' %}";
+        $.ajax({
+            url: ur,
+            data: { disid: disid },
+            success: function (data) {
+                $("#sel_place").html(data);
+            },
+        });
+    });
+</script>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Guest:LabRegistration' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

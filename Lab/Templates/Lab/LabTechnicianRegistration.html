@@ -1,0 +1,217 @@
+{% extends 'Lab/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<style>
+    .blue-theme {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .card-custom {
+        background: #ffffff;
+        border-radius: 10px;
+        border: 1px solid #e3f2fd;
+    }
+
+    .card-header-blue {
+        background: #0d6efd;
+        color: white;
+        border-radius: 10px 10px 0 0;
+        padding: 10px 15px;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .btn-blue {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+    }
+
+    .btn-blue:hover {
+        background-color: #0b5ed7;
+    }
+
+    .table thead {
+        background-color: #e7f1ff;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f7ff;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #0d6efd;
+    }
+
+    .form-control-sm, .form-select-sm {
+        font-size: 13px;
+    }
+</style>
+
+<div class="blue-theme mt-4">
+
+    <!-- Page Title -->
+    <div class="text-center mb-4">
+        <h4 style="color:#0d6efd; font-weight:600;">Lab Technician Registration</h4>
+        <p class="text-muted small">Manage your lab technicians efficiently</p>
+    </div>
+
+    <!-- Registration Card -->
+    <div class="card card-custom shadow-sm mb-4">
+
+        <div class="card-header-blue">
+            Add New Technician
+        </div>
+
+        <div class="card-body p-4">
+
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Name</label>
+                        <input type="text" name="txt_name" class="form-control form-control-sm" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="txt_email" class="form-control form-control-sm" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Contact</label>
+                        <input type="text" name="txt_contact" class="form-control form-control-sm" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="psd_password" class="form-control form-control-sm" required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Address</label>
+                        <input type="text" name="txt_address" class="form-control form-control-sm" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">District</label>
+                        <select name="sel_district" id="sel_district" class="form-select form-select-sm" required>
+                            <option value="">-- Select District --</option>
+                            {% for i in district %}
+                            <option value="{{i.id}}">{{i.district_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Place</label>
+                        <select name="sel_place" id="sel_place" class="form-select form-select-sm" required>
+                            <option value="">-- Select Place --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Photo</label>
+                        <input type="file" name="file_photo" class="form-control form-control-sm" required>
+                    </div>
+
+                    <div class="col-12 text-center mt-3">
+                        <button type="submit" class="btn btn-blue btn-sm px-4">Submit</button>
+                        <button type="reset" class="btn btn-outline-primary btn-sm px-4">Cancel</button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Technician List -->
+    <div class="card card-custom shadow-sm">
+
+        <div class="card-header-blue">
+            Registered Technicians
+        </div>
+
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered align-middle text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>District</th>
+                            <th>Place</th>
+                            <th>Photo</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in labtechnician %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.labtechnician_name}}</td>
+                            <td>{{i.labtechnician_email}}</td>
+                            <td>{{i.labtechnician_contact}}</td>
+                            <td>{{i.place.district.district_name}}</td>
+                            <td>{{i.place.place_name}}</td>
+                            <td>
+                                <img src="{{i.labtechnician_photo.url}}" width="40" height="40" class="rounded-circle border">
+                            </td>
+                            <td>
+                                <a href="{% url 'Lab:deleteLabTechnicianRegistration' i.id %}" 
+                                   class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8">No Technicians Found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- AJAX -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_district").change(function () {
+        var disid = $(this).val();
+        var ur = "{% url 'Guest:Ajaxplace' %}";
+        $.ajax({
+            url: ur,
+            data: { disid: disid },
+            success: function (data) {
+                $("#sel_place").html(data);
+            },
+        });
+    });
+</script>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Lab:LabTechnicianRegistration' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

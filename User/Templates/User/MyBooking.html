@@ -1,0 +1,276 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+
+<div style="height: 100px;"></div>
+
+<style>
+    :root {
+        /* Exact ThemeWagon Clinic Template Colors */
+        --tw-primary: #0463FA;
+        --tw-dark: #15233C;
+        --tw-light: #EFF5FF;
+        --tw-text: #7A7A7A;
+        --tw-border: #dee2e6;
+    }
+
+    .clinic-container {
+        max-width: 96%;
+        margin: auto;
+        /* Matches the template's standard font */
+        font-family: 'Open Sans', 'Roboto', sans-serif; 
+    }
+
+    /* Card Styling */
+    .card-custom {
+        background: #ffffff;
+        border-radius: 8px; /* Clinic template uses slightly sharper corners */
+        border: 1px solid var(--tw-light);
+        box-shadow: 0 0 20px rgba(4, 99, 250, 0.08); /* Soft blue shadow */
+        overflow: hidden;
+    }
+
+    .card-header-clinic {
+        background: var(--tw-light);
+        color: var(--tw-dark);
+        padding: 18px 24px;
+        font-weight: 700;
+        font-size: 22px;
+        border-bottom: 1px solid var(--tw-border);
+        display: flex;
+        align-items: center;
+    }
+
+    /* Signature blue accent line */
+    .card-header-clinic::before {
+        content: '';
+        display: inline-block;
+        width: 5px;
+        height: 25px;
+        background-color: var(--tw-primary);
+        margin-right: 15px;
+        border-radius: 2px;
+    }
+
+    /* Table Styling */
+    .table-custom {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        color: var(--tw-text);
+    }
+
+    .table-custom thead th {
+        background: var(--tw-primary);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 16px 12px;
+        text-align: left;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .table-custom tbody td {
+        font-size: 14px;
+        color: var(--tw-text);
+        padding: 16px 12px;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--tw-border);
+        text-align: left;
+    }
+    
+    /* Important text using the theme's dark color */
+    .text-dark-theme {
+        color: var(--tw-dark);
+        font-weight: 600;
+    }
+
+    .table-custom tbody tr:hover {
+        background-color: var(--tw-light);
+        transition: 0.3s;
+    }
+
+    .table-custom tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Status Badges */
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .badge-pending { background: #f8d7da; color: #842029; }
+    .badge-assigned { background: #cce5ff; color: #004085; }
+    .badge-processing { background: #fff3cd; color: #664d03; }
+    .badge-completed { background: #d1e7dd; color: #0f5132; }
+
+    /* Payment Indicators */
+    .pay-status {
+        font-size: 13px;
+        font-weight: 600;
+        display: block;
+        margin-top: 4px;
+    }
+    .text-danger-custom { color: #dc3545; }
+    .text-success-custom { color: #198754; }
+
+    .awaiting {
+        font-size: 13px;
+        color: var(--tw-text);
+        font-style: italic;
+    }
+
+    /* Buttons matching the Theme's Primary Button */
+    .btn-pay-small {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 16px;
+        background-color: var(--tw-primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.3s ease;
+    }
+
+    .btn-pay-small:hover {
+        background-color: #034bbf; /* Darker shade of the primary blue */
+        color: #fff;
+    }
+</style>
+
+<div class="clinic-container mt-4 mb-5">
+
+    <div class="card card-custom">
+        <div class="card-header-clinic">
+            My Bookings
+        </div>
+
+        <div class="card-body p-0"> <div class="table-responsive">
+                <table class="table table-custom">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Lab</th>
+                            <th>Test</th>
+                            <th>Sub Test</th>
+                            <th>Price</th>
+                            <th>Type</th>
+                            <th>Date & Time</th>
+                            <th>Technician</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for i in bookingdata %}
+                        <tr>
+
+                            <td class="text-dark-theme">#{{ forloop.counter }}</td>
+
+                            <td class="text-dark-theme">{{ i.testbooking_lab.lab_name }}</td>
+
+                            <td>
+                                {% for js in i.tests %}
+                                    <span class="d-block mb-1 text-dark-theme">{{ js.test_name }}</span>
+                                {% endfor %}
+                            </td>
+
+                            <td>
+                                {% for js in i.booking_tests.all %}
+                                    {% for sub in js.tbl_subtestboooking_set.all %}
+                                        <span class="d-block mb-1">{{ sub.subtestboooking_labsubtests.subtest_name }}</span>
+                                    {% endfor %}
+                                {% endfor %}
+                            </td>
+
+                            <td class="text-dark-theme" style="font-size: 15px;">
+                                ₹ {{ i.testbooking_amount }}
+                            </td>
+
+                            <td>{{ i.testbooking_type }}</td>
+
+                            <td>
+                                {% if i.testbooking_preferred_date %}
+                                    <div class="text-dark-theme">{{ i.testbooking_preferred_date }}</div>
+                                    <div style="font-size: 13px;">{{ i.testbooking_time_from }} - {{ i.testbooking_time_to }}</div>
+                                {% else %}
+                                    <div class="text-dark-theme">{{ i.testbooking_date }}</div>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if i.testbooking_labtechnician %}
+                                    <div class="text-dark-theme">
+                                        {{ i.testbooking_labtechnician.labtechnician_name }}
+                                    </div>
+                                {% else %}
+                                    <span class="awaiting">Awaiting Assignment</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="d-block text-dark-theme" style="text-transform: capitalize;">{{ i.payment_method }}</span>
+
+                                {% if i.payment_status == 0 %}
+                                    <span class="pay-status text-danger-custom">Not Paid</span>
+                                {% else %}
+                                    <span class="pay-status text-success-custom">Paid</span>
+                                {% endif %}
+
+                                {% if i.payment_status == 0 and i.payment_method|lower == "online" %}
+                                    <div class="mt-2">
+                                        <a href="{% url 'User:PaymentPage' i.id %}" class="btn-pay-small">
+                                            Pay Now
+                                        </a>
+                                    </div>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if i.testbooking_status == 0 %}
+                                    <span class="badge-status badge-pending">Pending</span>
+
+                                {% elif i.testbooking_status == 1 %}
+                                    <span class="badge-status badge-assigned">Assigned</span>
+
+                                {% elif i.testbooking_status == 2 %}
+                                    <span class="badge-status badge-processing">Processing</span>
+
+                                {% elif i.testbooking_status == 3 %}
+                                    <span class="badge-status badge-completed">Completed</span>
+
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="10" class="text-center py-5">
+                                <div class="text-dark-theme" style="font-size: 18px;">No bookings found</div>
+                                <div style="font-size: 14px; margin-top: 5px;">Your recent test bookings will appear here.</div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

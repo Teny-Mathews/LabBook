@@ -1,0 +1,188 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>View Tests</title>
+
+    <!-- Bootstrap 5 -->
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <style>
+        body {
+            background-color: #f4f8ff;
+        }
+
+        .card-custom {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.15);
+            border: none;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(90deg, #0d6efd, #0a58ca);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            padding: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #0a58ca;
+        }
+
+        .form-select, .form-control {
+            border-radius: 8px;
+            border: 1px solid #cfe2ff;
+        }
+
+        .form-select:focus, .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13,110,253,0.4);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(90deg, #0d6efd, #0a58ca);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 25px;
+        }
+
+        .btn-primary-custom:hover {
+            background: #084298;
+        }
+
+        .total-box {
+            background-color: #e7f1ff;
+            font-weight: bold;
+            color: #0a58ca;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card card-custom">
+                <div class="card-header text-center card-header-custom">
+                    <h4 class="mb-0">🧪 View Available Tests</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" id="labid" value="{{ lab.id }}">
+
+                        <!-- Test Category -->
+                        <div class="mb-3">
+                            <label class="form-label">Test Category</label>
+                            <select name="sel_category" id="sel_category" class="form-select">
+                                <option value="">-- Select Category --</option>
+                                {% for i in testcat %}
+                                <option value="{{ i.id }}">{{ i.category_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Test -->
+                        <div class="mb-3">
+                            <label class="form-label">Test</label>
+                            <select name="sel_test" id="sel_test" class="form-select">
+                                <option value="">-- Select Test --</option>
+                            </select>
+                        </div>
+
+                        <!-- Sub Tests -->
+                        <div class="mb-3">
+                            <label class="form-label">Sub Tests</label>
+                            <div id="subtestDiv" class="border rounded p-3 bg-light"></div>
+                        </div>
+
+                        <!-- Total Price -->
+                        <div class="mb-3">
+                            <label class="form-label">Total Price</label>
+                            <input type="text" id="grnadtotal" name="grnadtotal" 
+                                   class="form-control total-box text-center" readonly>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary-custom">
+                                Book Test
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+
+<!-- jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+    $("#sel_category").change(function () {
+        var catid = $(this).val();
+        var labid = $("#labid").val();
+        if (catid != "") {
+            $.ajax({
+                url: "{% url 'User:AjaxTests' %}",
+                data: { catid: catid, labid: labid },
+                success: function (data) {
+                    $("#sel_test").html(data);
+                    $("#subtestDiv").html("");
+                }
+            });
+        } else {
+            $("#sel_test").html('<option value="">-- Select Test --</option>');
+            $("#subtestDiv").html("");
+        }
+    });
+
+    $("#sel_test").change(function () {
+        var labtestid = $(this).val();
+        $.ajax({
+            url: "{% url 'User:AjaxSubTests' %}",
+            data: { testid: labtestid },
+            success: function (data) {
+                $("#subtestDiv").html(data);
+            }
+        });
+    });
+
+    $(document).on('change', '.subtest-checkbox', function () {
+        var total = 0;
+        $('.subtest-checkbox:checked').each(function () {
+            total += parseInt($(this).data('amount'), 10);
+        });
+        $('#grnadtotal').val(total);
+    });
+</script>
+
+</body>
+</html>
+
+{% endblock content %}

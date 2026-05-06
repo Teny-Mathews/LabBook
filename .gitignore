@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Database 
+db.sqlite3
+
+# Environment Variables (SENSITIVE)
+.env
+
+# Media files (Patient reports/photos)
+media/
+
+# Folders to ignore
+Basics/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Static files
+staticfiles/
+
+# VS Code settings
+.vscode/
+
+# Ignore unused flag assets
+Guest/static/Admin/assets/vendors/img/flags/

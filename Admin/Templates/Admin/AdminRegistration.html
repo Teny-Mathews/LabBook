@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdminRegistration</title>
+</head>
+<body>
+    <h1 align = center>Admin Registration<h1></h1>
+    <form action="" method="post">
+    {% csrf_token %}
+    <table border="1" align="center">
+        <tr>
+            <td>Name</td>
+            <td><input type="" name="txt_name" id="txt_name" value={{editdata.admin_name}}></td>
+    
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td><input type="" name="txt_email" id="txt_email" value={{editdata.admin_email}}></td>
+            
+        </tr>
+        <tr>
+            <td>password</td>
+            <td><input type="" name="txt_password" id="txt_password" value={{editdata.admin_password}}></td>
+    
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+        
+        </tr>
+    </table>
+    </form>
+    <br>
+    <br>
+    <br>
+    <table border="1" align="center">
+        <tr>
+            <td>Sl no</td>
+            <td>Name</td>
+            <td>Eamil</td>
+            <td>Password</td>
+            <td>Action</td>
+        </tr>
+         {% for i in adminData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.admin_name}}</td>
+            <td>{{i.admin_email}}</td>
+            <td>{{i.admin_password}}</td>
+            <td><a href="{% url 'Admin:deleteAdminRegistration' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editAdminRegistration' i.id %}">Edit</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Admin:AdminRegistration' %}"
+</script>
+{% endif %}
+        

@@ -1,0 +1,226 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabList</title>
+</head>
+<body>
+    <h1 align = center>Lab List<h1></h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="1" align="center">
+            <tr>
+                <td>Sl no</td>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Contact</td>
+                <td>Address</td>
+                <td>District</td>
+                <td>Place</td>
+                <td>Photo</td>
+                <td>Proof</td>
+                <td>Action</td>
+            </tr>
+            {% for i in labdata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.lab_name}}</td>
+                <td>{{i.lab_email}}</td>
+                <td>{{i.lab_contact}}</td>
+                <td>{{i.lab_address}}</td>
+                <td>{{i.place.district.district_name}}</td>
+                <td>{{i.place.place_name}}</td>
+                <td><img src="{{i.lab_photo.url}}" alt="" width="60"></td>
+                <td><img src="{{i.lab_proof.url}}" alt="" width="60"></td>
+                <td><a href="{% url 'Admin:acceptlab' i.id %}">Accept</a>
+                <a href="{% url 'Admin:rejectlab' i.id %}">Reject</a></td>
+                
+                
+            </tr>
+        {% endfor %}
+        </table>
+
+    </form>
+    
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Admin:LabList' %}"
+</script>
+{% endif %} -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(to right, #e6f0ff, #f4f8ff);
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #0b5ed7;
+        font-size: 24px;
+        letter-spacing: 0.5px;
+    }
+
+    .card-custom {
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(13,110,253,0.15);
+        border: none;
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    .card-header-blue {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        color: white;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+
+    .table thead {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        color: white;
+        font-size: 13px;
+    }
+
+    .table td {
+        font-size: 13px;
+        padding: 12px 8px;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f0f7ff;
+    }
+
+    /* Action Buttons */
+    .btn-status-green {
+        background: #198754; /* Success Green */
+        color: white;
+        padding: 5px 12px;
+        font-size: 11px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+    }
+
+    .btn-status-red {
+        background: #dc3545; /* Danger Red */
+        color: white;
+        padding: 5px 12px;
+        font-size: 11px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+    }
+
+    .btn-status-green:hover, .btn-status-red:hover {
+        opacity: 0.85;
+        color: white;
+    }
+
+    img {
+        border-radius: 5px;
+        border: 1px solid #dee2e6;
+    }
+</style>
+
+<div class="container mt-4 mb-5" style="max-width: 1050px;">
+
+    <h4 class="text-center page-title mb-4">Laboratory Management</h4>
+
+    <div class="card card-custom">
+        <div class="card-header-blue">
+            <i class="fas fa-list-ul me-2"></i>Lab Verification List
+        </div>
+        <div class="card-body p-3">
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center align-middle mb-0">
+                        <thead>
+                            <tr class="text-nowrap">
+                                <th>Sl no</th>
+                                <th>Lab Name</th>
+                                <th>Contact Info</th> <th>Location Details</th> <th>Photo</th>
+                                <th>Proof</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in labdata %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                <td class="fw-bold">{{i.lab_name}}</td>
+                                
+                                <td class="text-start">
+                                    <div style="font-weight: 500;">{{i.lab_email}}</div>
+                                    <div class="text-muted small">{{i.lab_contact}}</div>
+                                </td>
+
+                                <td class="text-start">
+                                    <div>{{i.lab_address}}</div>
+                                    <div class="text-muted small">
+                                        {{i.place.place_name}}, {{i.place.district.district_name}}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <img src="{{i.lab_photo.url}}" width="55" height="55" style="object-fit: cover;">
+                                </td>
+                                <td>
+                                    <img src="{{i.lab_proof.url}}" width="55" height="55" style="object-fit: cover;">
+                                </td>
+
+                                <td class="text-nowrap">
+                                    {% if i.lab_status == 1 %} 
+                                        <a href="{% url 'Admin:acceptlab' i.id %}" class="btn-status-green">Accepted</a>
+                                    {% else %}
+                                        <a href="{% url 'Admin:acceptlab' i.id %}" class="btn-status-red">Accept</a>
+                                    {% endif %}
+                                    
+                                    <div class="mt-2"></div>
+                                    
+                                    <a href="{% url 'Admin:rejectlab' i.id %}" class="btn-status-red" 
+                                       onclick="return confirm('Are you sure you want to reject this laboratory?')">
+                                        Reject
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-muted py-5">
+                                    No laboratory records found in the system.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Admin:LabList' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,9 @@
+   {% for i in subtests %}
+<div style="margin-bottom: 5px;">
+    <input type="checkbox" name="chk_subtest" value="{{ i.labtests_subtest.id }}"> 
+    {{ i.labtests_subtest.subtest_name }}
+</div>
+{% empty %}
+<span style="color: red;">No subtests available for this test in this lab.</span>
+{% endfor %}
+            

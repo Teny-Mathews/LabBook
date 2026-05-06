@@ -1,0 +1,169 @@
+{% extends 'Lab/Header.html' %}
+{% load static %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+<style>
+    body {
+        background: linear-gradient(to right, #ffffff, #ffffff);
+    }
+
+    .report-card {
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        border: none;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #0d6efd, #0a58ca);
+        color: white;
+        padding: 14px;
+        border-radius: 14px 14px 0 0 !important;
+        font-size: 18px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .table {
+        font-size: 14px;
+    }
+
+    .table th, .table td {
+        padding: 8px;
+        vertical-align: middle;
+    }
+
+    .table thead {
+        background-color: #ffffff;
+    }
+
+    .table tbody tr:hover {
+        background-color: #ffffff;
+    }
+
+    .view-btn {
+        background-color: #0d6efd;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .view-btn:hover {
+        background-color: #084298;
+        color: white;
+    }
+
+    .verify-btn {
+        background-color: #ffc107;
+        color: black;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .verify-btn:hover {
+        background-color: #e0a800;
+        color: black;
+    }
+
+    .verified-badge {
+        background-color: #ffffff;
+        color: #155724;
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 13px;
+        font-weight: 500;
+        display: inline-block;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-11">
+
+            <div class="card report-card">
+                <div class="report-header">
+                    View Reports
+                </div>
+
+                <div class="card-body p-3">
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <th>Sl no</th>
+                                    <th>Patient</th>
+                                    <th>Technician</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>File</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for i in reports %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td class="fw-semibold">{{ i.user_id.user_name }}</td>
+                                    <td>{{ i.tech_id.labtechnician_name }}</td>
+                                    <td>{{ i.report_title }}</td>
+                                    <td class="text-start">{{ i.report_des }}</td>
+                                    <td>
+                                        <a href="{{ i.report_file.url }}" 
+                                           target="_blank" 
+                                           class="view-btn">
+                                           View
+                                        </a>
+                                    </td>
+                                    <td>
+                                        {% if i.report_status == 1 %}
+                                            <span class="verified-badge">
+                                                Verified
+                                            </span>
+                                        {% else %}
+                                            <a href="{% url 'Lab:VerifyReport' i.id %}" 
+                                               class="verify-btn">
+                                                Verify
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-muted p-3">
+                                        No Reports Found
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% if msg %}
+<script>
+    alert("{{ msg }}")
+    window.location = "{% url 'Lab:ViewReport' %}"
+</script>
+{% endif %}
+
+{% endblock content %}
