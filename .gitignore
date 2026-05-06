@@ -1,30 +1,30 @@
-# Byte-compiled / optimized / DLL files
+# Python / Django Cache
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyc
 
-# Local Database 
+# Local Database (Keep your local data off GitHub)
 db.sqlite3
 
-# Environment Variables (SENSITIVE)
+# Environment Variables (Security)
 .env
 
-# Media files (Patient reports/photos)
-media/
-
-# Folders to ignore
-Basics/
-
-# Virtual Environment
+# Project Specific Environments
 venv/
 env/
 ENV/
+MainEnv/
 
-# Static files
+# Media and Static
+media/
 staticfiles/
-
-# VS Code settings
 .vscode/
 
-# Ignore unused flag assets
+# Ignore heavy Flag assets (The cause of the 408 error)
 Guest/static/Admin/assets/vendors/img/flags/
+**/flags/
+static/flags/
+
+# Unused Folders
+Basics/
